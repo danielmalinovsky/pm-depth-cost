@@ -1,0 +1,240 @@
+{
+ "startedAt": "2026-11-11T17:56:27.222Z",
+ "finishedAt": "2026-11-11T17:56:45.488Z",
+ "census": {
+  "markets": 199512,
+  "open": 199505,
+  "startedAt": "2026-11-11T17:50:52.920Z",
+  "finishedAt": "2026-11-11T17:56:25.454Z"
+ },
+ "seed": 20261111,
+ "busiest": {
+  "read": 400,
+  "drop": {
+   "in range": 180,
+   "no ask": 15,
+   "ask below 10": 136,
+   "no bid": 45,
+   "ask above 90": 24
+  },
+  "books": 180,
+  "markets": 180,
+  "sizes": {
+   "100-top20": {
+    "fit": 180,
+    "share": 100,
+    "median": 0,
+    "p90": 0.1,
+    "atBest": 156
+   },
+   "100-full": {
+    "fit": 180,
+    "share": 100,
+    "median": 0,
+    "p90": 0.1,
+    "atBest": 156
+   },
+   "1000-top20": {
+    "fit": 177,
+    "share": 98.3,
+    "median": 0,
+    "p90": 1.12,
+    "atBest": 109
+   },
+   "1000-full": {
+    "fit": 179,
+    "share": 99.4,
+    "median": 0,
+    "p90": 1.43,
+    "atBest": 109
+   },
+   "10000-top20": {
+    "fit": 167,
+    "share": 92.8,
+    "median": 0.72,
+    "p90": 4.99,
+    "atBest": 54
+   },
+   "10000-full": {
+    "fit": 177,
+    "share": 98.3,
+    "median": 0.79,
+    "p90": 6.31,
+    "atBest": 54
+   }
+  },
+  "dollars": {
+   "1000": {
+    "fit": 179,
+    "share": 99.4,
+    "median": 0.23,
+    "p90": 2.31
+   },
+   "10000": {
+    "fit": 173,
+    "share": 96.1,
+    "median": 1.47,
+    "p90": 19.21
+   }
+  },
+  "fees": {
+   "economics": 4,
+   "sports": 85,
+   "tech": 6,
+   "politics": 19,
+   "none": 28,
+   "finance": 19,
+   "crypto": 14,
+   "culture": 5
+  },
+  "fixed": {
+   "100": 0,
+   "1000": 0,
+   "10000": 0.79,
+   "books": 177
+  },
+  "spread": {
+   "median": 1,
+   "p90": 2
+  },
+  "levels": {
+   "median": 31.5,
+   "over20": 152
+  },
+  "atBestUnder100": 24,
+  "move5": {
+   "median": 15571,
+   "p10": 1041,
+   "p90": 103140,
+   "under100": 2,
+   "over10000": 99
+  },
+  "v24": {
+   "median": 34172,
+   "zero": 0
+  }
+ },
+ "random": {
+  "read": 1499,
+  "drop": {
+   "no bid": 526,
+   "in range": 316,
+   "ask above 90": 300,
+   "ask below 10": 136,
+   "empty": 214,
+   "no ask": 7
+  },
+  "books": 316,
+  "markets": 316,
+  "sizes": {
+   "100-top20": {
+    "fit": 306,
+    "share": 96.8,
+    "median": 0.49,
+    "p90": 16.71,
+    "atBest": 134
+   },
+   "100-full": {
+    "fit": 306,
+    "share": 96.8,
+    "median": 0.49,
+    "p90": 16.71,
+    "atBest": 134
+   },
+   "1000-top20": {
+    "fit": 222,
+    "share": 70.3,
+    "median": 4.1,
+    "p90": 38.39,
+    "atBest": 30
+   },
+   "1000-full": {
+    "fit": 234,
+    "share": 74.1,
+    "median": 4.85,
+    "p90": 38.59,
+    "atBest": 30
+   },
+   "10000-top20": {
+    "fit": 58,
+    "share": 18.4,
+    "median": 11.57,
+    "p90": 56.85,
+    "atBest": 5
+   },
+   "10000-full": {
+    "fit": 89,
+    "share": 28.2,
+    "median": 23.92,
+    "p90": 57.79,
+    "atBest": 5
+   }
+  },
+  "dollars": {
+   "1000": {
+    "fit": 220,
+    "share": 69.6,
+    "median": 8.39,
+    "p90": 44.73
+   },
+   "10000": {
+    "fit": 71,
+    "share": 22.5,
+    "median": 35.16,
+    "p90": 60.07
+   }
+  },
+  "fees": {
+   "sports": 227,
+   "weather": 7,
+   "crypto": 27,
+   "politics": 18,
+   "none": 4,
+   "culture": 11,
+   "finance": 11,
+   "economics": 5,
+   "tech": 5,
+   "general": 1
+  },
+  "fixed": {
+   "100": 0,
+   "1000": 1.32,
+   "10000": 23.92,
+   "books": 89
+  },
+  "spread": {
+   "median": 6,
+   "p90": 74
+  },
+  "levels": {
+   "median": 12,
+   "over20": 56
+  },
+  "atBestUnder100": 182,
+  "move5": {
+   "median": 157,
+   "p10": 7,
+   "p90": 2612,
+   "under100": 140,
+   "over10000": 6
+  },
+  "v24": {
+   "median": 0,
+   "zero": 246
+  }
+ },
+ "tradedLastDay": {
+  "books": 70,
+  "fit1000Full": 60,
+  "fit10000Full": 38,
+  "move5Median": 386,
+  "spreadMedian": 3
+ },
+ "noTradeLastDay": {
+  "books": 246,
+  "fit1000Full": 174,
+  "fit10000Full": 51,
+  "move5Median": 119,
+  "spreadMedian": 9.5
+ }
+}

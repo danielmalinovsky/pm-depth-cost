@@ -1,0 +1,84 @@
+{
+ "coverage": {
+  "orders": "7630342",
+  "first_day": "2022-12-13",
+  "last_day": "2026-11-11",
+  "days": "1419"
+ },
+ "since_january_2024": [
+  {
+   "period": "2024-01 to 2026-11",
+   "bucket": "1,000 to 10,000",
+   "orders": "7030411",
+   "usdc": 8575088329,
+   "tokens": "683616",
+   "days": "1046",
+   "walked_share": 28.28,
+   "cost_mean": 0.4696,
+   "cost_p50": 0,
+   "cost_p75": 0.165,
+   "cost_p90": 1.2241,
+   "cost_p99": 6.3433,
+   "walked_cost_p50": 0.9475,
+   "buy_share": 83.2,
+   "negative_cost_share": 0,
+   "interval95": null
+  },
+  {
+   "period": "2024-01 to 2026-11",
+   "bucket": "10,000 and over",
+   "orders": "591770",
+   "usdc": 8942433087,
+   "tokens": "115326",
+   "days": "1046",
+   "walked_share": 28.16,
+   "cost_mean": 0.4023,
+   "cost_p50": 0,
+   "cost_p75": 0.1095,
+   "cost_p90": 0.9991,
+   "cost_p99": 5.1812,
+   "walked_cost_p50": 0.9128,
+   "buy_share": 85.9,
+   "negative_cost_share": 0,
+   "interval95": null
+  }
+ ],
+ "top_ten_contract_share_by_year": [
+  {
+   "year": "2022",
+   "tokens": "1",
+   "top10_share": 100
+  },
+  {
+   "year": "2023",
+   "tokens": "84",
+   "top10_share": 71.3
+  },
+  {
+   "year": "2024",
+   "tokens": "2718",
+   "top10_share": 74.3
+  },
+  {
+   "year": "2025",
+   "tokens": "28165",
+   "top10_share": 3.9
+  },
+  {
+   "year": "2026",
+   "tokens": "84804",
+   "top10_share": 2
+  }
+ ],
+ "same_day_check_2026_11_11": {
+  "snapshotTokens": 180,
+  "orders": "203",
+  "tokens_with_orders": "68",
+  "usdc": 2139333,
+  "walked_share": 38.42,
+  "cost_mean": 0.3817,
+  "cost_p50": 0,
+  "cost_p90": 0.999,
+  "walked_cost_p50": 0.9115
+ }
+}

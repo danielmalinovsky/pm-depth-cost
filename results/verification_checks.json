@@ -1,0 +1,44 @@
+{
+  "seed": 42,
+  "rng_api": "numpy.random.default_rng(42)",
+  "n_draws_crn": 10000,
+  "n_boot_thresholds": 5000,
+  "n_boot_webb_wcb": 4999,
+  "reference_vs_vectorized": {
+    "max_unit_abs_diff": 4.440892098500626e-16,
+    "max_rel_diff": 6.095837499144581e-16,
+    "max_raw_abs_diff": 2.7284841053187847e-12,
+    "cent_grid_boundary_errors": 0,
+    "n_books_tested": 500
+  },
+  "sympy_identities": {
+    "lmsr_inverse_price": true,
+    "lmsr_move_cost_closed_form": true,
+    "lmsr_expected_loss_kl": true,
+    "lmsr_share_density": true,
+    "lmsr_dollar_density": true,
+    "lmsr_dollar_density_monotone": true,
+    "lmsr_small_Q_slippage": true,
+    "clob_powerlaw_band_norm": true,
+    "clob_powerlaw_impact_duality": true,
+    "clob_powerlaw_slippage_ratio": true,
+    "clob_primal_homogeneity_in_L": true,
+    "uniform_clob_5c_closed_form": true
+  },
+  "data_sha256_manifest": {
+    "dubach_2026/panel.parquet": "eac535cdeae72779ec6aba5022a6e47ea8a8b7295350c17729596ea698dae501",
+    "dubach_2026/panel_metadata.parquet": "197591ee58a2fe2f79085308c9ab4af144a9252177b2bb76c70b3775cd959a85",
+    "dubach_2026/panel_trade_measures.parquet": "9c96e35ee5c23f9a8055b09a9eefc532c89271cdfb83c41e99d82aad85e75aa5",
+    "dubach_2026/depth.parquet": "e04dccb27620226b7df4cd527215ba5e110847a89a9e0df32e17cf3b6ed2fc71",
+    "dubach_2026/spread.parquet": "e38ba5e77ba5022edf0ef437fa881426be06846c7aa9572c8701c26beeae0194",
+    "dubach_2026/sf2_depth_profile.parquet": "9bf77eeab2c2fa5a9e17339e9481e1582193e8ee74640e9e92cbbfca7ad3439b",
+    "kurg_2026/book-read-2026-10-19.json": "62ddf0cc551944441a8356167fe379fa9ed3df3e4521a9ddbdbbd3e119c04753",
+    "kurg_2026/book-read-2026-11-11.json": "5dd9582d4d332dd3e96884b446b6ca24e1d69a895fe7eed437cc92ba56967386",
+    "kurg_2026/book-read-2026-11-11-desk-measures.json": "6140c904ce012a3fe0ad454411abc6dff2c4560dfe8353babdbf3a037144ebc5",
+    "kurg_2026/realized-cost-yearly.csv": "a2588e8178c986052ad7ef9377a042843d9214a36dec17fa237fa876c27a80d7",
+    "kurg_2026/realized-cost-monthly.csv": "7dcb488d8ecdb06fe842347a65a3978a2b51c0d2cf77e87fe3b996e528438ee8",
+    "kurg_2026/realized-cost-daily.csv": "fd98885a2cde898f2bd05da71948092ce401f926ea3d7d11526efe5c14da2479",
+    "kurg_2026/realized-cost-summary.json": "3b4a8aab5f884a49a4ccf12eff9ff60cca7b7180a20a13d52e4886aa0766d4d3"
+  },
+  "all_passed": true
+}

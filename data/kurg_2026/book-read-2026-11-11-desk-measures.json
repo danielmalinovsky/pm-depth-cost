@@ -1,0 +1,251 @@
+{
+ "readAt": "2026-11-11T17:56:27.222Z",
+ "busiest": {
+  "books": 180,
+  "spreadBps": {
+   "median": 230,
+   "p10": 114,
+   "p90": 766
+  },
+  "depth1": {
+   "askMedian": 0,
+   "bidMedian": 0,
+   "bothMedian": 0,
+   "bothP90": 23259,
+   "askZero": 110,
+   "bothZero": 110
+  },
+  "depth2": {
+   "askMedian": 431,
+   "bidMedian": 799,
+   "bothMedian": 2922,
+   "bothP90": 45779,
+   "askZero": 49,
+   "bothZero": 49
+  },
+  "sell1000": {
+   "fit": 179,
+   "share": 99.4,
+   "median": 0,
+   "p90": 1.1
+  },
+  "buy1000": {
+   "fit": 179,
+   "share": 99.4,
+   "median": 0
+  },
+  "sell10000": {
+   "fit": 174,
+   "share": 96.7,
+   "median": 0.65,
+   "p90": 8.06
+  },
+  "buy10000": {
+   "fit": 177,
+   "share": 98.3,
+   "median": 0.79
+  },
+  "deeperSide2": {
+   "bid": 67,
+   "ask": 64
+  },
+  "categories": {
+   "sports": {
+    "books": 85,
+    "fit10k": 83,
+    "move5Median": 31056,
+    "spreadMedianCents": 1
+   },
+   "none": {
+    "books": 28,
+    "fit10k": 27,
+    "move5Median": 6833,
+    "spreadMedianCents": 1
+   },
+   "politics": {
+    "books": 19,
+    "fit10k": 19,
+    "move5Median": 13041,
+    "spreadMedianCents": 1
+   },
+   "finance": {
+    "books": 19,
+    "fit10k": 19,
+    "move5Median": 4990,
+    "spreadMedianCents": 1
+   },
+   "crypto": {
+    "books": 14,
+    "fit10k": 14,
+    "move5Median": 4388,
+    "spreadMedianCents": 1
+   },
+   "tech": {
+    "books": 6,
+    "fit10k": 6,
+    "move5Median": 5417,
+    "spreadMedianCents": 1
+   },
+   "culture": {
+    "books": 5,
+    "fit10k": 5,
+    "move5Median": 281,
+    "spreadMedianCents": 0.9
+   },
+   "economics": {
+    "books": 4,
+    "fit10k": 4,
+    "move5Median": 30429,
+    "spreadMedianCents": 1
+   }
+  },
+  "sportsVsRest": {
+   "sports": {
+    "books": 85,
+    "fit10k": 83,
+    "fit10kShare": 97.6,
+    "move5Median": 31056,
+    "spreadMedianCents": 1,
+    "depth2BothMedian": 9665
+   },
+   "rest": {
+    "books": 95,
+    "fit10k": 94,
+    "fit10kShare": 98.9,
+    "move5Median": 5545,
+    "spreadMedianCents": 1,
+    "depth2BothMedian": 292
+   }
+  }
+ },
+ "random": {
+  "books": 316,
+  "spreadBps": {
+   "median": 2776,
+   "p10": 400,
+   "p90": 19292
+  },
+  "depth1": {
+   "askMedian": 0,
+   "bidMedian": 0,
+   "bothMedian": 0,
+   "bothP90": 0,
+   "askZero": 305,
+   "bothZero": 305
+  },
+  "depth2": {
+   "askMedian": 0,
+   "bidMedian": 0,
+   "bothMedian": 0,
+   "bothP90": 102,
+   "askZero": 272,
+   "bothZero": 272
+  },
+  "sell1000": {
+   "fit": 205,
+   "share": 64.9,
+   "median": 1.48,
+   "p90": 15.53
+  },
+  "buy1000": {
+   "fit": 234,
+   "share": 74.1,
+   "median": 4.85
+  },
+  "sell10000": {
+   "fit": 77,
+   "share": 24.4,
+   "median": 7,
+   "p90": 41.13
+  },
+  "buy10000": {
+   "fit": 89,
+   "share": 28.2,
+   "median": 23.92
+  },
+  "deeperSide2": {
+   "bid": 8,
+   "ask": 36
+  },
+  "categories": {
+   "sports": {
+    "books": 227,
+    "fit10k": 43,
+    "move5Median": 194,
+    "spreadMedianCents": 8
+   },
+   "crypto": {
+    "books": 27,
+    "fit10k": 18,
+    "move5Median": 168,
+    "spreadMedianCents": 2
+   },
+   "politics": {
+    "books": 18,
+    "fit10k": 12,
+    "move5Median": 119,
+    "spreadMedianCents": 4.5
+   },
+   "culture": {
+    "books": 11,
+    "fit10k": 5,
+    "move5Median": 62,
+    "spreadMedianCents": 4
+   },
+   "finance": {
+    "books": 11,
+    "fit10k": 2,
+    "move5Median": 89,
+    "spreadMedianCents": 7
+   },
+   "weather": {
+    "books": 7,
+    "fit10k": 1,
+    "move5Median": 38,
+    "spreadMedianCents": 5
+   },
+   "economics": {
+    "books": 5,
+    "fit10k": 1,
+    "move5Median": 78,
+    "spreadMedianCents": 5
+   },
+   "tech": {
+    "books": 5,
+    "fit10k": 4,
+    "move5Median": 159,
+    "spreadMedianCents": 10
+   },
+   "none": {
+    "books": 4,
+    "fit10k": 2,
+    "move5Median": 161,
+    "spreadMedianCents": 4.5
+   },
+   "general": {
+    "books": 1,
+    "fit10k": 1,
+    "move5Median": 63,
+    "spreadMedianCents": 2
+   }
+  },
+  "sportsVsRest": {
+   "sports": {
+    "books": 227,
+    "fit10k": 43,
+    "fit10kShare": 18.9,
+    "move5Median": 194,
+    "spreadMedianCents": 8,
+    "depth2BothMedian": 0
+   },
+   "rest": {
+    "books": 89,
+    "fit10k": 46,
+    "fit10kShare": 51.7,
+    "move5Median": 111,
+    "spreadMedianCents": 4,
+    "depth2BothMedian": 0
+   }
+  }
+ }
+}
