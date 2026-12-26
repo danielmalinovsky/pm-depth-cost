@@ -173,31 +173,41 @@ def plot_figure1_dual_scaling(
 
     lbl_box = dict(boxstyle="round,pad=0.14", fc="white", ec="none", alpha=0.88)
     ax1.annotate(
-        f"$L^*_{{50\\%}}(5¢)$\n{r5['Lstar_q50']/1e3:.1f}k",
+        f"$L^*_{{50\\%}}(5¢)$\n{int(r5['Lstar_q50_ceil']):,}",
         xy=(float(r5["Lstar_q50"]), 3500.0),
-        xytext=(5.2e4, 2.2e5),
+        xytext=(3.2e4, 2.3e5),
         arrowprops=dict(arrowstyle="->", color="#8b0000", lw=0.8),
-        fontsize=7.4,
+        fontsize=7.3,
         color="#8b0000",
         ha="center",
         bbox=lbl_box,
     )
     ax1.annotate(
-        f"$L^*_{{50\\%}}(1¢)$\n{r1['Lstar_q50']/1e3:.1f}k",
+        f"$L^*_{{50\\%}}(1¢)$\n{int(r1['Lstar_q50_ceil']):,}",
         xy=(float(r1["Lstar_q50"]), 3500.0),
-        xytext=(2.5e4, 28.0),
+        xytext=(9.0e3, 30.0),
         arrowprops=dict(arrowstyle="->", color="#1f77b4", lw=0.8),
-        fontsize=7.4,
+        fontsize=7.2,
         color="#0b3d91",
         ha="center",
         bbox=lbl_box,
     )
     ax1.annotate(
-        f"$L^*_{{90\\%}}(1¢)$\n{r1['Lstar_q90']/1e3:.0f}k",
+        f"$L^*_{{50\\%}}(\\mathrm{{Loss}},5¢)$\n{int(r5e['Lstar_q50_ceil']):,}",
+        xy=(float(r5e["Lstar_q50"]), 3500.0),
+        xytext=(1.15e5, 5.2),
+        arrowprops=dict(arrowstyle="->", color="#7b2cbf", lw=0.8),
+        fontsize=7.0,
+        color="#5a189a",
+        ha="center",
+        bbox=lbl_box,
+    )
+    ax1.annotate(
+        f"$L^*_{{90\\%}}(1¢)$\n{int(r1['Lstar_q90_ceil']):,}",
         xy=(float(r1["Lstar_q90"]), 3500.0),
-        xytext=(3.7e5, 28.0),
+        xytext=(5.4e5, 65.0),
         arrowprops=dict(arrowstyle="->", color="#0b3d91", lw=0.8),
-        fontsize=7.4,
+        fontsize=7.2,
         color="#0b3d91",
         ha="center",
         bbox=lbl_box,
@@ -295,7 +305,7 @@ def plot_figure1_dual_scaling(
 
     out_dir.mkdir(parents=True, exist_ok=True)
     pdf_path = out_dir / "fig1_dual_scaling_thresholds.pdf"
-    fig.savefig(pdf_path, bbox_inches="tight")
+    fig.savefig(pdf_path, bbox_inches="tight", metadata={"CreationDate": None})
     plt.close(fig)
     return pdf_path
 
@@ -336,42 +346,35 @@ def plot_figure2_cumulative_move_cost(
 
     k_rand5 = moments["kurg_random_move5_med"]
     k_busy5 = moments["kurg_busiest_move5_med"]
-    L_imp_rand = float(np.interp(np.log10(k_rand5), np.log10(grid_df["C_5c_med"]), np.log10(L)))
-    L_imp_busy = float(np.interp(np.log10(k_busy5), np.log10(grid_df["C_5c_med"]), np.log10(L)))
-    ax1.scatter(
-        [10 ** L_imp_rand, 10 ** L_imp_busy],
-        [k_rand5, k_busy5],
-        s=65,
-        marker="*",
-        color="#ffbf00",
-        edgecolor="black",
-        linewidth=0.75,
-        zorder=8,
-        label="Kurg 5¢ medians",
-    )
-    ax1.annotate(
-        f"Kurg rand.\n${k_rand5:,.0f}",
-        xy=(10 ** L_imp_rand, k_rand5),
-        xytext=(1.8e3, 25.0),
-        arrowprops=dict(arrowstyle="->", color="black", lw=0.8),
-        fontsize=7.5,
+    # Plot Kurg's empirical 5c medians in indigo-slate/bronze dash-dot (distinct from grey dashed budgets & green 10c series)
+    ax1.axhline(k_rand5, color="#8c4a1c", ls="-.", lw=1.15, alpha=0.90)
+    ax1.axhline(k_busy5, color="#4a3b6e", ls="-.", lw=1.15, alpha=0.90)
+    ax1.text(
+        9.5e5,
+        k_rand5 * 1.25,
+        f"Kurg rand. 5¢: ${k_rand5:,.0f}",
+        color="#8c4a1c",
+        fontsize=7.1,
         fontweight="bold",
-        ha="center",
+        ha="right",
+        bbox=dict(fc="white", ec="none", alpha=0.88, pad=0.35),
     )
-    ax1.annotate(
-        f"Kurg busy\n${k_busy5:,.0f}",
-        xy=(10 ** L_imp_busy, k_busy5),
-        xytext=(1.9e5, 850.0),
-        arrowprops=dict(arrowstyle="->", color="black", lw=0.8),
-        fontsize=7.5,
+    ax1.text(
+        9.6e5,
+        k_busy5 * 0.84,
+        f"Kurg busy\n5¢: ${k_busy5:,.0f}",
+        color="#4a3b6e",
+        fontsize=6.9,
         fontweight="bold",
-        ha="center",
+        ha="right",
+        va="top",
+        bbox=dict(fc="white", ec="none", alpha=0.92, pad=0.30),
     )
 
     ax1.axhline(3500.0, color="#555555", ls="--", lw=0.95)
-    ax1.axhline(25000.0, color="#555555", ls="-.", lw=0.95)
-    ax1.text(8.8e5, 4600.0, "$3.5k", color="#333333", fontsize=7.5, ha="right")
-    ax1.text(8.8e5, 33000.0, "$25k", color="#333333", fontsize=7.5, ha="right")
+    ax1.axhline(25000.0, color="#555555", ls="--", lw=0.95)
+    ax1.text(9.5e5, 2900.0, "$3.5k", color="#333333", fontsize=7.3, ha="right", va="top")
+    ax1.text(9.5e5, 34000.0, "$25k", color="#333333", fontsize=7.3, ha="right")
 
     ax1.set_xscale("log")
     ax1.set_yscale("log")
@@ -420,6 +423,6 @@ def plot_figure2_cumulative_move_cost(
 
     out_dir.mkdir(parents=True, exist_ok=True)
     pdf_path = out_dir / "fig2_cumulative_move_cost.pdf"
-    fig.savefig(pdf_path, bbox_inches="tight")
+    fig.savefig(pdf_path, bbox_inches="tight", metadata={"CreationDate": None})
     plt.close(fig)
     return pdf_path

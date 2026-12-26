@@ -1,13 +1,13 @@
 group,parameter,value,source
 Design,Tick size (tau),$0.01 per binary contract (exact micro-dollar ticks),Polymarket CLOB
-Design,Baseline depth proxy (D_5),"Window-avg. top-5 ask levels (sens. D_1, D_10, +-5c mid)",Dubach (2026)
+Design,Baseline depth proxy (D_5),"Window-avg. top-5 ask levels (sens. D_1, D_10, +-5c mid)",Dubach (2026b)
 Design,Target moves (Delta p),"1c, 5c, 10c ask; 1c mid (passive 2c vs active lift+bid)",Section 2
 Design,Cost objects & budgets (B),"Gross C_total & E[Loss] (Eq. 3); $3,500 (FEC) / $25,000",ACDC (2026)
-Design,Resampling & inference,"N=10,000 CRN shapes; B=5,000 boot CIs; HC3/CR2/Webb (G=4)",SEED=42
-Empirical,Dubach (2026) quoted markets,"546 total (509 in [0.10,0.90]: 433 rand., 76 top)",Dubach (2026)
-Empirical,Touch share D_1 / D_5,"med 0.257 (p10=0.024, IQR=0.226; deep>=50k: 0.281)",Dubach (2026)
-Empirical,Outer ratio D_10 / D_5 (med.),1.828 all (1.847 rand.; 1.432 top),Dubach (2026)
-Empirical,Book-level C_1c / C_LMSR,med 1.293 (64.1% > 1),Dubach (2026)
-Empirical,Spread & display regimes,med 2.00c rand / 1.16c top; 68/509 (13.4%) >10c,Dubach (2026)
+Design,Inference & quantiles,"Exact Eq. (4) order stats; R_boot=5,000 cluster CIs; template SEs (G=205)",SEED=42
+Empirical,Dubach (2026) quoted markets,"546 total (509 in [0.10,0.90]: 433 rand., 76 top)",Dubach (2026b)
+Empirical,Sample composition,302/509 (59.3% count; 1.5% vol) Up/Down (300 crypto); 40 Pol.&geo (66.0% vol),"Dubach (2026a,b)"
+Empirical,Top-of-book share D_1 / D_5,Med. 0.257 all (0.273 Up/Down; 0.165 Non-UD; 0.130 top),Dubach (2026b)
+Empirical,Book-level C_1c / C_LMSR,Med. 1.293 all (0.86 Non-UD; 0.67 top),Dubach (2026b)
+Empirical,Spreads & display regimes,Med. 2.00c rand / 1.16c top; 13.4% >10c; 9.4% 3-10c,Dubach (2026b)
 Empirical,Kurg (2026) Nov 2026 5c outlay,"$15,571 busy (n=180) vs $157 rand (n=316)",Kurg (2026)
-Empirical,Kurg (2026) 10k slippage,0.79c busy (98.3% fit) vs 23.92c rand (28.2%),Kurg (2026)
+Empirical,Kurg (2026) 10k slippage,0.79c busy (177/180=98.3% fit) vs 23.92c rand (89/316=28.2%),Kurg (2026)

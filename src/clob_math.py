@@ -370,6 +370,28 @@ def lmsr_threshold_Lstar(
     return float(budget_usd / unit_cost) if unit_cost > 0.0 else float("nan")
 
 
+def conservative_order_stat_quantile(
+    values: np.ndarray,
+    q_num: int,
+    q_den: int = 100,
+) -> float:
+    """Exact infimum denominator Q^+_{1-q}(c) = c_{(floor((1-q)*M) + 1)} for Eq. (4).
+
+    For an empirical pool c_(1) <= ... <= c_(M) of unit-depth costs, solving
+        L*_q = inf { L > 0 : (1/M) * sum_j 1(L * c_j >= B) >= q }
+    requires at least k_need = ceil(q * M) shapes to satisfy c_j >= B / L.
+    In 0-based indexing, the exact threshold order statistic sits at
+    idx = M - k_need = floor((1 - q) * M), guaranteeing finite-sample coverage >= q.
+    """
+    arr = np.sort(np.asarray(values, dtype=float))
+    m = len(arr)
+    if m == 0:
+        return float("nan")
+    k_need = (q_num * m + q_den - 1) // q_den
+    idx0 = max(0, min(m - 1, m - k_need))
+    return float(arr[idx0])
+
+
 def displayed_price_mid1c_attack(
     c_total_1c: np.ndarray,
     c_total_2c: np.ndarray,
@@ -378,24 +400,36 @@ def displayed_price_mid1c_attack(
     """Map best-ask walk costs into Polymarket's displayed-price rules for a +1c move.
 
     Polymarket displays the bid-ask midpoint when spread <= $0.10, and the last
-    traded price when spread > $0.10:
-      - Last-trade regime (spread > $0.10): a minimal-size fill resets displayed price
-        (ask-walk execution outlay ~ 0).
-      - Wide midpoint regime ($0.02 <= spread <= $0.10): posting an inside bid at
-        b1 + $0.02 shifts midpoint +$0.01 with zero immediate execution outlay.
-      - Tight 1c-spread regime (spread == $0.01):
+    traded price when spread > $0.10 (mutually exclusive micro-dollar partition):
+      - Last-trade regime (s0 > $0.10): a minimal-size fill resets displayed price
+        (ask-walk outlay ~ 0; passive quote narrowing to <= $0.10 also switches to mid).
+      - Wide-midpoint zero-execution regime ($0.03 <= s0 <= $0.10): posting a
+        non-marketable inside bid at b1 + $0.02 <= a1 - $0.01 shifts m0 by +1c
+        with zero immediate execution outlay.
+      - Sub-3c wide regime ($0.02 <= s0 < $0.03): best non-marketable bid a1 - $0.01
+        raises m0 by at most +0.5c (display impact depends on undisclosed rounding);
+        a full +1c shift requires lifting the touch (C_total(1c)) plus a resting bid.
+      - Intermediate derived spread ($0.01 < s0 < $0.02): window-averaged spread
+        between 1c and 2c ticks; active +1c shift costs C_total(1c).
+      - Tight 1c-spread regime (s0 == $0.01):
           * Passive-bid (frozen b1) bound requires walking 2c on the ask: C_total(2c).
           * Active lift-touch-then-bid attack lifts a1 (cost C_total(1c)) and posts
-            a bid at old a1, shifting midpoint +$0.01 for immediate execution outlay C_total(1c).
+            a bid at old a1, shifting m0 by +1c for immediate outlay C_total(1c).
     """
     sp_mu = _to_micro_array(spread_usd)
     is_last_trade = sp_mu > _to_micro_scalar(0.10)
-    is_wide_mid = (~is_last_trade) & (sp_mu >= _to_micro_scalar(0.02))
+    is_wide_mid_3c = (~is_last_trade) & (sp_mu >= _to_micro_scalar(0.03))
+    is_sub3c_wide = (sp_mu >= _to_micro_scalar(0.02)) & (sp_mu < _to_micro_scalar(0.03))
+    is_between_1c_2c = (sp_mu > _to_micro_scalar(0.01)) & (sp_mu < _to_micro_scalar(0.02))
+    is_tight_1c = sp_mu <= _to_micro_scalar(0.01)
     passive_bid = np.where(is_last_trade, 0.0, c_total_2c)
-    lift_and_bid = np.where(is_last_trade | is_wide_mid, 0.0, c_total_1c)
+    lift_and_bid = np.where(is_last_trade | is_wide_mid_3c, 0.0, c_total_1c)
     return {
         "is_last_trade_regime": is_last_trade,
-        "is_wide_mid_regime": is_wide_mid,
+        "is_wide_mid_regime": is_wide_mid_3c,
+        "is_sub3c_wide_regime": is_sub3c_wide,
+        "is_between_1c_2c_regime": is_between_1c_2c,
+        "is_tight_1c_regime": is_tight_1c,
         "passive_bid_1c_mid_cost": passive_bid,
         "lift_and_bid_1c_mid_cost": lift_and_bid,
     }
@@ -535,6 +569,20 @@ def verify_reference_vectorized_equivalence(seed: int = 42, n_books: int = 500) 
                 if int(round(q_ref)) != d_c or int(round(float(q_vec[0]))) != d_c:
                     cent_grid_errors += 1
 
+    # Exhaustive exact Eq. (4) order-statistic quantile infimum verification
+    quantile_inf_errors = 0
+    rng_q = np.random.default_rng(seed + 999)
+    for m_test in (4, 19, 28, 33, 40, 54, 76, 207, 300, 462, 509, 1000):
+        c_test = np.sort(rng_q.uniform(0.01, 0.99, size=m_test))
+        for q_num in (50, 90, 95):
+            c_star = conservative_order_stat_quantile(c_test, q_num, 100)
+            L_star = 3500.0 / c_star
+            cov_at = float(np.mean(L_star * c_test >= 3500.0 - 1e-12))
+            # Just below L_star must drop below q (assuming unique draws)
+            cov_below = float(np.mean((L_star * (1.0 - 1e-9)) * c_test >= 3500.0))
+            if cov_at < q_num / 100.0 - 1e-15 or cov_below >= q_num / 100.0:
+                quantile_inf_errors += 1
+
     # Unit-scale absolute diffs (prices, moves, slippage) and relative diffs for totals
     unit_abs_keys = [k for k in diffs if k.startswith(("slip_", "bud_dp_"))]
     max_unit_abs = max(diffs[k] for k in unit_abs_keys)
@@ -546,13 +594,14 @@ def verify_reference_vectorized_equivalence(seed: int = 42, n_books: int = 500) 
         "max_rel_diff": float(max_rel),
         "max_raw_abs_diff": float(max_all_abs),
         "cent_grid_boundary_errors": int(cent_grid_errors),
+        "quantile_infimum_errors": int(quantile_inf_errors),
         "n_books_tested": int(n_books),
     }
-    if max_unit_abs >= 1e-12 or max_rel >= 1e-12 or cent_grid_errors > 0:
+    if max_unit_abs >= 1e-12 or max_rel >= 1e-12 or cent_grid_errors > 0 or quantile_inf_errors > 0:
         raise AssertionError(
             f"Reference vs vectorized equivalence failed: "
             f"max_unit_abs={max_unit_abs:.3e}, max_rel={max_rel:.3e}, "
-            f"cent_grid_errors={cent_grid_errors}"
+            f"cent_grid_errors={cent_grid_errors}, quantile_inf_errors={quantile_inf_errors}"
         )
     return summary
 

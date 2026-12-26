@@ -1,14 +1,25 @@
 {
+  "python_version": "3.14.4",
+  "library_versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "sympy": "1.14.0",
+    "matplotlib": "3.11.2"
+  },
   "seed": 42,
   "rng_api": "numpy.random.default_rng(42)",
-  "n_draws_crn": 10000,
-  "n_boot_thresholds": 5000,
-  "n_boot_webb_wcb": 4999,
+  "n_draws_crn_figures": 10000,
+  "n_boot_cluster_thresholds": 5000,
+  "quantile_rule": "exact_conservative_order_statistic_c_(floor((1-q)*M)+1)",
+  "primary_inference": "event_series_template_clustered_SE_t(G-1)_with_Gstar_CV3_WCR",
   "reference_vs_vectorized": {
     "max_unit_abs_diff": 4.440892098500626e-16,
     "max_rel_diff": 6.095837499144581e-16,
     "max_raw_abs_diff": 2.7284841053187847e-12,
     "cent_grid_boundary_errors": 0,
+    "quantile_infimum_errors": 0,
     "n_books_tested": 500
   },
   "sympy_identities": {
